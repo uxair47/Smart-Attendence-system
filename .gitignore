@@ -1,0 +1,63 @@
+# Installed dependencies and build output
+node_modules/
+.next/
+next-env.d.ts
+out/
+dist/
+build/
+.vercel/
+
+# Package/build/tool caches
+.npm-cache/
+.cache/
+.turbo/
+.vite/
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+# Environment files and local credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+.npmrc.local
+secrets/
+credentials/
+.credentials/
+.aws/
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+credentials.json
+credentials.*.json
+service-account*.json
+service_account*.json
+*-service-account.json
+
+# Disposable test output; keep reviewed screenshots in artifacts/phase-1
+test-results/
+playwright-report/
+playwright/.cache/
+blob-report/
+coverage/
+.nyc_output/
+*.log
+*.trace
+*.zip
+
+# Local editor/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~

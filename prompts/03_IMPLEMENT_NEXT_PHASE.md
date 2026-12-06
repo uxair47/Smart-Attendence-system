@@ -1,0 +1,3 @@
+# Repeatable phase prompt
+
+Read AGENTS.md, docs/DECISIONS.md, docs/CURRENT_STATUS.md and docs/NEXT_STEPS.md. Implement only the next owner-approved phase. Read the relevant requirements, schema, security, API, attendance and UI documents first. Inspect current code and preserve existing approved UI. State planned files and acceptance checks before edits. Use only synthetic data in an isolated dev environment; no remote migrations or deployment without permission. Resolve conflicts explicitly. Run applicable tests and report exact outcomes. Update status, next steps and decisions with actual results. Stop at the phase gate; do not automatically proceed to the next phase.

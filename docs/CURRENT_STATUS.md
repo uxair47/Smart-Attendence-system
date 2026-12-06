@@ -1,0 +1,149 @@
+# Current status
+
+**Current checkpoint - 2026-12-06:** Phase 1A and the refined Phase 1B Coordinator dashboard are officially owner-approved, including visual design. Local Git initialization and the first approved commit are authorized. No Phase 1C or GitHub creation/push is authorized.
+
+This remains a local fictional, development-only preview. No Teacher or Student dashboard, authentication, Supabase integration or Phase 2 work was started. The local repository is initialized on main for the authorized first commit. No GitHub repository, remote push or deployment was created.
+
+## Local Git preparation
+
+The owner authorized the initial local commit with message `Complete Phase 1A and 1B - Approved Coordinator dashboard`. Git author identity was missing at preflight and requested from the owner. See [GIT_PREPARATION.md](GIT_PREPARATION.md) for exclusions, secret inspection, license review and verification. Application code is unchanged by this preparation. Earlier no-repository and approval-pending entries below are historical.
+
+## Coordinator visual refinement
+
+- Refined the existing application and installed shadcn components using frontend-design, shadcn, vercel-react-best-practices and web-design-guidelines. Followed DESIGN_QUALITY.md; retained the off-white, ink and indigo palette and local system typography.
+- Reduced the sidebar from 240px to 196px, navigation rows to 36px on desktop (44px in the drawer), and header to 52px. Added a restrained typographic DYD mark.
+- Consolidated three filters into one compact toolbar. The four original metrics occupy a 76px desktop strip; no metric or fixture statistic was invented.
+- Placed below-minimum records immediately after metrics, with subject insights and upcoming classes in the secondary desktop column. At 1440px the review panel starts at y=327, instead of roughly y=1160 before this refinement.
+- Added mobile attendance articles with name, enrollment, subject, semester, counts, percentage and explicit status. They share the same filtered/paginated rows as the desktop table. No horizontal scrolling is required on phones.
+- Tightened subject chart and agenda, refined empty/loading states, retained keyboard navigation/focus and reduced motion, and restored the specified button sizes during the final audit.
+- Fixed a browser-test-discovered URL timing issue: rapidly clearing search and changing period could restore stale search text. Updates now read the synchronous current URL, while rendering continues to use useSearchParams, as documented by the installed Next.js guide.
+- SHA-256 comparison against artifacts/phase-1/refinement-preservation.json confirms the fixture JSON, attendance calculation module, fixture adapter and server preview-gate page are unchanged. No dependency changes.
+
+### Checks actually run after refinement
+
+| Command | Result |
+|---|---|
+| `git --version` | Passed: 2.56.1.windows.2. Git is now available; earlier absence reports below are historical. |
+| `git status --short` | No Git repository exists in this folder. No initialization attempted. |
+| `npm.cmd ping --registry=https://registry.npmjs.org --fetch-retries=0 --fetch-timeout=15000 --cache .npm-cache` | Passed with approved network escalation: registry PONG. Installed nothing. |
+| `npm.cmd run lint` | Passed. |
+| `npm.cmd run typecheck` | Passed. |
+| `npm.cmd test` | Passed: 6 logic/fixture tests. |
+| `npm.cmd run test:browser` | Passed: 8 Chrome tests, including mobile record completeness, desktop hierarchy, filter/search/pagination, keyboard/drawer, URL state, responsive screenshots, empty/loading/error states, retry and axe. |
+| `npm.cmd run build` | Passed: optimized production build. |
+| `npm.cmd run test:production` | Passed: all four preview URLs return 404 without fixture payload. |
+
+The first full browser run failed the rapid clear-search/period-change sequence (7 passed, 1 failed). The application timing fix resolved it; the full suite then passed, and passed again after the final button-size adjustment. Harmless NO_COLOR/FORCE_COLOR runner warnings remain. No required check is failing.
+
+### Changed files in this refinement
+
+- UI: `src/app/globals.css`; `src/components/coordinator/{dashboard,shell,attendance-records}.tsx` (attendance-records is new); `src/app/preview/coordinator/loading.tsx`.
+- Shared primitives: `src/components/ui/{native-select,skeleton,table}.tsx`.
+- Verification: `tests/browser/coordinator.spec.ts`; actual PNG captures and preservation manifest in `artifacts/phase-1/`.
+- Documentation: `README.md`, `docs/{CURRENT_STATUS,NEXT_STEPS,DECISIONS,PHASE_1_REVIEW}.md`.
+
+### Visual review and manual verification
+
+Fully rendered current screenshots: `artifacts/phase-1/coordinator-{1440,1280,768,390,320}-refined-final.png`. These wait for mounted UI, actual records, loaded fonts and absence of skeletons. Navigation and no-classes captures use the same suffix. Loading/error checks are separately named `*-refined-final-state-check.png`; they are not final dashboard screenshots. See [PHASE_1_REVIEW.md](PHASE_1_REVIEW.md) for the actual before/refinement/final critique and source audit.
+
+1. Run `npm.cmd run dev`, open `http://127.0.0.1:3000/preview/coordinator`.
+2. Confirm 24 students, 4 teachers, 4 of 8 active semesters, 8 distinct below-minimum students and 16 subject records. Review is the first section after the metrics.
+3. Select Semester 1, Data and Excel; search `DEMO-S1-03`; reload to verify URL persistence. Clear search and immediately change period; the old query must stay cleared. Reset filters and use pagination.
+4. Choose November: neutral attendance metric and no finalized classes. View full term restores the report. Scheduled classes remain informational.
+5. At 390px and 320px, confirm complete attendance cards without horizontal scrolling. Open the navigation drawer, Tab, Escape, and confirm focus returns. Use the keyboard skip link.
+6. Inspect the separate development-only loading/error harnesses; Retry overview returns to the dashboard.
+
+Limitations: fixture-only, no authentication/backend; only installed Chrome on Windows was exercised. No physical-device, Safari, Firefox or screen-reader testing. Identical subject rates intentionally reflect identical fixture aggregates. The mobile page remains vertically long because it retains all information, with review records prioritized. All earlier notes about a 240px sidebar or mobile table scrolling are superseded by this section. **Visual approval received; no automatic Phase 1C continuation.**
+
+---
+
+## Historical implementation report before owner-requested refinement
+
+The following records are retained for provenance. Their Git availability, layout, screenshots and check counts describe the earlier implementation, not the current checkpoint.
+
+**Stage:** Phase 1A foundation and Phase 1B Coordinator overview implemented, tested and visually reviewed. Stopped for owner visual approval. No Phase 2 work, commits, pushes or deployment.
+
+Completed in this pack: narrowed project scope, requirements, architecture, logical database schema, attendance rules, security model, API proposal, UI design specification, acceptance tests, decision log, synthetic fixture and Codex prompts.
+
+The local application is a development-only fictional preview at `/preview/coordinator`. It is not authenticated. Teacher/Student dashboards, login, database services, migrations, RLS, QR recording, corrections processing and deployment remain unimplemented. Existing project instructions, skills, prompts and fixture data were preserved.
+
+The npm blocker is resolved through approved network escalation. Git remains absent from PATH and the standard system/user installation paths. Git setup was reported before application changes. No repository was initialized; no commits or pushes were made.
+
+## 2026-12-06 — Phase 1A/1B completion
+
+- Installed and pinned Next.js 16.5.0, React/React DOM 19.3.1, TypeScript 5.9.3, Tailwind/PostCSS 4.3.5 and standard shadcn Radix components using npm. Runtime: Node 26.12.1, npm 12.0.2. The project declares Node >=26 for the selected development toolchain. `package-lock.json` records the complete installation.
+- Preserved the documented palette, system Segoe UI font with fallbacks, responsive staff navigation, visible focus and explicit fictional preview labeling/date. No remote font requests or invented university crest.
+- Implemented typed fixture adapter and one shared attendance calculation: only finalized, non-cancelled, roster-eligible sessions; local class-date month grouping; integer threshold comparison; neutral zero denominator; exact counts before percentage rounding.
+- Coordinator overview: 24 students, 4 teachers, 4/8 active semesters, 8 distinct below-minimum students / 16 subject records by default; subject attendance bars with count labels; upcoming scheduled classes from 10 November 2026; actual empty correction queue.
+- Semester, subject and month/full-term filters, search and pagination update the URL and survive refresh. Changing semester resets incompatible subject selection. Review action jumps to the table. Other navigation items are explicitly unavailable; no dead links or ordinary attendance-start action.
+- Added loading/error components and explicit development-only visual harness URLs (`?preview_state=loading` and `?preview_state=error`). Harness retry returns to the overview. These are visual state checks, not a claim of backend/network failure handling.
+- Production gate verified: `/`, the overview and both harness URLs return HTTP 404 with no fixture payload. Fixtures are dynamically loaded only after the development guard.
+
+### Checks actually run
+
+| Command | Outcome |
+|---|---|
+| `git --version` | Failed: Git unavailable; standard paths also absent. |
+| `npm.cmd view next version engines peerDependencies --json --fetch-retries=0 --fetch-timeout=15000 --registry=https://registry.npmjs.org --cache .npm-cache` | Sandboxed EACCES; approved escalated retry succeeded. |
+| `npm.cmd install --no-fund --no-audit` | Passed with approved network access; package metadata and peer ranges checked. |
+| `npm.cmd ls --depth=0` | Passed, final direct dependency tree clean. |
+| `npm.cmd run lint` | Passed, no findings. Uses supported ESLint 10, Next core-web-vitals, TypeScript and React Hooks rules. |
+| `npm.cmd run typecheck` | Passed. |
+| `npm.cmd test` | Passed, 6 calculation/fixture tests. |
+| `npm.cmd run test:browser` | Passed, 6 Chrome tests including filters, pagination, search, keyboard, mobile drawer, URL state, responsive captures, console errors, axe and state harness/retry. |
+| `npm.cmd run build` | Passed, optimized production build. |
+| `npm.cmd run test:production` | Passed, all 4 preview URLs denied without fixture payload. |
+
+Initial issues were resolved: ESLint 9 was deprecated; ESLint 10 conflicted with legacy plugins bundled by `eslint-config-next`. Replaced that preset with the supported direct Next/TypeScript/Hooks plugins, without ignoring peer conflicts. An incorrect September test expectation was corrected to the fixture's one below-minimum student. Screenshot capture now waits for hydration to avoid Playwright caret-style mutation warnings. A missing browser icon was added after console-error checks found its 404. One intermediate accessibility run lost the dev server during process cleanup; the full suite subsequently passed against a dedicated server. The first Playwright-managed server teardown needed interruption on Windows; tests can reuse `npm.cmd run dev`. Harmless NO_COLOR/FORCE_COLOR runner warnings remain.
+
+### Changed files and review artifacts
+
+- Foundation: `package.json`, `package-lock.json`, `.npmrc`, `.gitignore`, `components.json`, `tsconfig.json`, `next-env.d.ts`, `next.config.ts`, `postcss.config.mjs`, `eslint.config.mjs`, `vitest.config.ts`, `playwright.config.ts`.
+- App: `src/app/{layout.tsx,page.tsx,not-found.tsx,globals.css,icon.svg}`, `src/app/preview/coordinator/{page.tsx,loading.tsx,error.tsx}`.
+- Coordinator: `src/components/coordinator/{dashboard.tsx,shell.tsx,state-preview.tsx}`.
+- Shared UI: `src/components/ui/{alert,badge,button,empty,field,input,label,native-select,separator,sheet,skeleton,table}.tsx`.
+- Data/logic: `src/lib/{utils,format}.ts`, `src/lib/demo/{fixture,types}.ts`, `src/modules/attendance/report.ts`.
+- Verification: `tests/attendance.test.ts`, `tests/browser/coordinator.spec.ts`, `scripts/verify-production.mjs`.
+- Documentation: `README.md`, this file, `docs/NEXT_STEPS.md`, `docs/DECISIONS.md`, `docs/PHASE_1_REVIEW.md`.
+- Actual Chrome screenshots: `artifacts/phase-1/coordinator-{1440,1280,768,390,320}-final.png`, `navigation-390-final.png`, `no-classes-390-final.png`, `{loading,error}-{1440,390}-final.png`. Earlier `pass1`/`pass2` captures are retained for the critique trail.
+- Source audit and two visual refinement rounds are recorded in [PHASE_1_REVIEW.md](PHASE_1_REVIEW.md). Axe WCAG 2 A/AA, 2.1 AA and 2.2 AA checks returned zero violations for the tested states. This does not substitute for screen-reader or real-device testing.
+
+### Manual verification and limits
+
+1. Run `npm.cmd run dev`; open `http://127.0.0.1:3000/preview/coordinator`.
+2. Check default counts 24 / 4 / 4 of 8 / 8; select Semester 1 (6 students, 2 below), then Data and Excel (2 table rows).
+3. Search `DEMO-S1-03`; reload and confirm selection/search persists. Clear search, use pagination and Reset filters.
+4. Select November 2026: neutral dash, No classes and no official attendance rows. View full term restores the report.
+5. At 390px/320px open/close navigation, tab through controls and horizontally scroll the table. Review the saved screenshots at desktop/tablet widths.
+6. Inspect `?preview_state=loading` and `?preview_state=error`; use Retry overview.
+
+No known failing required check remains. Limitations: fixture-only, read-only overview; no real authentication or backend. Tables deliberately scroll within their own region on small screens. The fixture has identical aggregate subject rates, so chart bars are intentionally identical. Only Chrome on this Windows environment was exercised; no Safari, Firefox, physical touch device or screen-reader testing. Git still needs installation before version control can be used. Owner visual approval is pending; continuation beyond Phase 1B is not authorized.
+
+## Historical preflight — superseded by completion above
+
+## 2026-12-06 — Approved checkpoint and installation preflight
+
+- Owner approved Phase 1A (foundation, design system, typed fixtures and calculations) and Phase 1B (Coordinator overview only). Stop after Phase 1B for visual approval; do not build the other dashboards yet.
+- Read root instructions, the UI-first prompt, relevant project documents and project-local skills. No source application, package manifest, lockfile, routes, tests, migrations or environment example existed at inspection.
+- Git is not on PATH and was not found in the standard system/user Git installation locations. No repository metadata was found during Phase 0. Recommended Git for Windows setup was reported to the owner before any application changes. Git has not been installed or initialized.
+- Runtime checks: `node --version` returned `v26.12.1`; `npm.cmd --version` returned `12.0.2` on Windows x64.
+- Read-only published metadata check: Next.js 16.5.0 declares Node `>=20.9.0` and accepts React/React DOM `^19.0.0`; React 19.3.1 was published. This is only a partial compatibility check, not an installed dependency verification. Tailwind/shadcn and the complete test/build dependency set remain to be resolved and checked before installation.
+- `npm.cmd view next version engines peerDependencies --json --fetch-retries=0 --fetch-timeout=15000 --registry=https://registry.npmjs.org` failed with `EACCES` and also reported an unwritable default log directory.
+- Retrying that request with `--cache .npm-cache` failed with the same registry `EACCES` (exit 1). This separated the registry failure from the default cache/log permission issue. The retry created only npm cache/log artifacts in `.npm-cache/`; no package installation was attempted.
+- `npm.cmd cache ls --offline` succeeded. Its entries were for the Codex CLI only; no required application/test packages were available. No `node_modules` was found locally or in the two immediate parent directories.
+- Chrome and Edge executables exist; browser automation has not been configured. Docker and Supabase CLI are not on PATH; these are later Phase 2 prerequisites.
+- Phase 0 fixture validation passed the checked references, duplicate keys, roster eligibility, assignments, timetable alignment, event timestamps and documented report examples. Baseline: 24 students, 4 teachers, 8 offerings, 32 finalized sessions, 192 attendance records, 8 distinct below-threshold students / 16 student-subject rows. No application test suite exists yet.
+- Checks NOT run: application lint, TypeScript typecheck, unit/browser tests, build, server startup, screenshot review and accessibility audit. No successful installation, working UI or visual approval is claimed.
+- Files changed: this file, `docs/NEXT_STEPS.md`, `docs/DECISIONS.md`. All application work remains pending. Existing prompts, skills and demo data were preserved.
+- Manual verification: in a terminal with registry access, run `git --version`, `node --version`, `npm.cmd --version` and the explicit-registry `npm.cmd view` command above. Successful package metadata retrieval is the prerequisite to resume dependency selection and installation.
+- Remaining blocker: enable npm package access for the development session or provide a usable local dependency source. Owner input has been requested. No screenshot files exist under `artifacts/phase-1/` yet.
+
+Compatibility sources checked: https://registry.npmjs.org/next/latest, https://registry.npmjs.org/react/latest, https://nextjs.org/docs/app/getting-started/installation. Git setup: https://git-scm.com/install/windows.
+
+## Progress log template
+- Date / milestone:
+- Files changed:
+- Checks actually run and outcomes:
+- Screenshots / manual verification:
+- Remaining defects:
+- Next task:

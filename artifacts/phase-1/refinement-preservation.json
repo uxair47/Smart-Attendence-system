@@ -1,0 +1,6 @@
+{
+  "data/demo/fixture.json": "9927c4d45b6bced2017137d3c55e335d1fa7f7bd2a388c927a8c81854a14c7d9",
+  "src/modules/attendance/report.ts": "8bb77993522e3ea4df3f81b95f695b611e06f7bf9f4c32f9d97cfb6f84767c1a",
+  "src/lib/demo/fixture.ts": "a3ab0096dd3d429066b402bca673692c14cd2d65ba4d9bbff97160d1a801277b",
+  "src/app/preview/coordinator/page.tsx": "f044d8a456cb3d41681952a58ce0ffea46401668ccbbaba496a634efa82db680"
+}

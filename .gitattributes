@@ -1,0 +1,8 @@
+# Keep source and documentation consistent across Windows and other platforms.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
