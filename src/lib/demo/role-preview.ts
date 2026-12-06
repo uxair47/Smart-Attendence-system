@@ -34,3 +34,17 @@ export function getStudentPreview() {
     }))])),
   };
 }
+
+/** The same fictional scheduled class is shared by teacher and student previews. */
+export function getSimulatedClassPreview() {
+  const teacher = getTeacherPreview();
+  const student = getStudentPreview();
+  const meeting = teacher.scheduled.find((row) => student.offerings.some((offering) => offering.id === row.offeringId));
+  if (!meeting) throw new Error("No shared fictional scheduled class exists.");
+  const roster = fixture.student_subject_enrollments.filter((row) => row.offering_id === meeting.offeringId && row.effective_from <= meeting.date && (!(row.effective_until as string | null) || (row.effective_until as string | null)! >= meeting.date)).map((row) => {
+    const person = fixture.students.find((item) => item.id === row.student_id);
+    if (!person) throw new Error(`Missing fictional student ${row.student_id}`);
+    return { id: person.id, name: person.name, enrollment: person.enrollment_number };
+  });
+  return { meeting, roster, studentId: student.student.id, offering: teacher.offerings.find((item) => item.id === meeting.offeringId)! };
+}

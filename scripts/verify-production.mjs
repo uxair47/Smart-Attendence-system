@@ -16,7 +16,7 @@ try {
     try { await fetch(`http://127.0.0.1:${port}`); ready = true; break; } catch { await setTimeout(250); }
   }
   assert.ok(ready, "Production server must start");
-  for (const path of ["/", "/preview/coordinator", "/preview/coordinator?preview_state=error", "/preview/coordinator?preview_state=loading", "/preview/teacher", "/preview/student", "/preview/student?period=2026-10", "/preview/login", "/preview/reports/coordinator", "/preview/reports/teacher", "/preview/reports/student"]) {
+  for (const path of ["/", "/preview/coordinator", "/preview/coordinator?preview_state=error", "/preview/coordinator?preview_state=loading", "/preview/teacher", "/preview/teacher/attendance", "/preview/student", "/preview/student/scan", "/preview/student?period=2026-10", "/preview/login", "/preview/reports/coordinator", "/preview/reports/teacher", "/preview/reports/student"]) {
     const response = await fetch(`http://127.0.0.1:${port}${path}`);
     assert.equal(response.status, 404, `${path} must not expose a preview in production`);
     const body = await response.text();

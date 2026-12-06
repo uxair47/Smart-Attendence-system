@@ -1,8 +1,24 @@
 # Current status
 
-**Current checkpoint - 2026-12-06:** Phase 1C.2 login interface and role-scoped fixture reports are implemented. Phase 1A/B are approved and 1C.1 is complete. This remains a development-only fictional preview without real authentication. See the latest entry below for current verification. No commit or push was made in this checkpoint.
+## 2026-12-06 — Phase 1C.3 interactive attendance prototype
 
-This remains a local fictional, development-only preview. No Teacher or Student dashboard, authentication, Supabase integration or Phase 2 work was started. The local repository is initialized on main for the authorized first commit. No GitHub repository, remote push or deployment was created.
+The development-only Teacher 01 and Student 1-03 previews now share one simulated scheduled Data and Excel class. Teacher can start it, see an illustrative 30-second rotating QR pattern and eligible roster, search, mark Present/Absent with a required reason and visible local change history, close scans, review Pending students, and explicitly finalize. Student can simulate a successful scan or view labelled duplicate, expired, closed, ineligible, camera-denied and network-failure outcomes. The preview never opens a camera or validates a real QR. Finalized simulated counts appear in the Teacher, Student and Coordinator dashboards and role reports; historical fixture rows and attendance calculation rules remain unchanged. A labelled Reset simulation clears local state after confirmation.
+
+Simulation state is versioned browser localStorage, shared across tabs in one browser profile. It is not shared between devices or browsers, is not authenticated, and has no server/database audit or secure token verification. Scenario buttons demonstrate failure feedback without changing marks. The class date follows the fixture's 2026-11-10 reference date. The preview is denied in production before fixture loading. No Phase 1D or backend work, dependency installation, commit or push was done.
+
+Changed application files: `src/lib/demo/{attendance-simulation,use-attendance-simulation,role-preview}.ts`, `src/components/roles/{attendance-prototype,preview,reports}.tsx`, `src/components/coordinator/dashboard.tsx`, `src/app/preview/teacher/attendance/page.tsx`, `src/app/preview/student/scan/page.tsx`, `src/app/globals.css`; verification: `tests/simulation.test.ts`, `tests/browser/checkpoint-1c3.spec.ts`, `scripts/verify-production.mjs`; and this progress record, `NEXT_STEPS.md`, `DECISIONS.md`.
+
+Manual verification: run `npm.cmd run dev`; open `/preview/teacher/attendance` and `/preview/student/scan` in tabs of the same browser. Start attendance, scan, repeat for duplicate, try each failure control, search and manually mark a student, close, review Pending, finalize, then open all three dashboards and November reports. Reset on the teacher screen and reload the report to confirm only the simulation was removed. Fully rendered desktop/mobile screenshots, including active teacher and successful student states, are under `artifacts/phase-1/*-phase-1c3-final.png`.
+
+Verification: `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd test` (8 tests), `npm.cmd run test:browser` (27 tests), `npm.cmd run build`, and `npm.cmd run test:production` (13 guarded paths) passed. The first new browser run exposed ambiguous and hidden-element test locators and a 3px mobile search overflow; these were fixed. An intermediate lint run flagged `Date.now()` in a render-scoped helper; the unused event timestamp was removed, then lint passed. The milestone browser test was also rerun after each interaction change. Final screenshots were regenerated; older approved captures touched by the broad browser suite were restored from Git without changing source code.
+
+Visual self-critique: reviewed five generic risks on each new screen: equal card treatment, empty QR area, repetitive roster buttons, static scanner frame, and oversized secondary explanation. The idle QR area was shortened and roster status capitalization refined; active QR and scan frame remain deliberately simple because neither is a real scanner. Three layout risks checked were mobile search overflow, roster button wrapping and report alignment. The 3px overflow was fixed; browser viewport checks found no remaining page overflow at 1440px or 390px. The bundled Web Interface Guidelines audit covered semantic controls, focus, labels, status announcements, reduced motion and mobile targets; axe reported zero violations on the new screens. Physical-device and screen-reader review remain open.
+
+---
+
+**Historical Phase 1C.2 checkpoint:** Login interface and role-scoped fixture reports were implemented before Phase 1C.3. This remains a development-only fictional preview without real authentication.
+
+The following earlier records are retained for provenance. Their statements about unstarted Teacher/Student work are superseded by the Phase 1C.3 entry above.
 
 ## Local Git preparation
 

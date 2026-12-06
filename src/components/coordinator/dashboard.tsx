@@ -14,6 +14,7 @@ import type { CoordinatorPreview, Offering, ReportRow } from "@/lib/demo/types";
 import { formatPercentage, summarize } from "@/modules/attendance/report";
 import { formatDate, formatTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { useAttendanceSimulation } from "@/lib/demo/use-attendance-simulation";
 
 const pageSize = 6;
 
@@ -32,6 +33,11 @@ function SubjectChart({ offerings, rows }: { offerings: Offering[]; rows: Report
 }
 
 export function CoordinatorDashboard({ data }: { data: CoordinatorPreview }) {
+  const session = useAttendanceSimulation();
+  function withSimulation(row: ReportRow, selectedPeriod: string): ReportRow {
+    if (session?.state !== "finalized" || session.offeringId !== row.offeringId || !session.marks[row.studentId] || (selectedPeriod !== "term" && !session.classDate.startsWith(`${selectedPeriod}-`))) return row;
+    return { ...row, ...summarize(row.present + (session.marks[row.studentId] === "present" ? 1 : 0), row.total + 1) };
+  }
   const search = useSearchParams();
   const semesterValue = search.get("semester") ?? "all";
   const semester = data.activeSemesters.includes(Number(semesterValue)) ? semesterValue : "all";
@@ -43,10 +49,10 @@ export function CoordinatorDashboard({ data }: { data: CoordinatorPreview }) {
   const query = search.get("q") ?? "";
   const offerings = availableOfferings.filter((offering) => subject === "all" || offering.id === subject);
   const offeringIds = new Set(offerings.map((offering) => offering.id));
-  const rows = data.reports[period].filter((row) => offeringIds.has(row.offeringId));
+  const rows = data.reports[period].filter((row) => offeringIds.has(row.offeringId)).map((row) => withSimulation(row, period));
   const below = rows.filter((row) => row.status === "below");
   const belowStudents = new Set(below.map((row) => row.studentId)).size;
-  const termRows = data.reports.term.filter((row) => offeringIds.has(row.offeringId));
+  const termRows = data.reports.term.filter((row) => offeringIds.has(row.offeringId)).map((row) => withSimulation(row, "term"));
   const studentCount = new Set(termRows.map((row) => row.studentId)).size;
   const teacherCount = new Set(offerings.flatMap((offering) => offering.teacherIds)).size;
   const hasClasses = rows.some((row) => row.total > 0);

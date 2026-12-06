@@ -30,3 +30,7 @@ Teacher and Student fixture dashboards are the only work authorized in this chec
 ## Phase 1C.2 stop point — 2026-12-06
 
 Login interface and role-scoped fixture reports are the complete current checkpoint. Review screenshots and behavior. Real authentication, Supabase, database migrations, QR simulation and live attendance remain unstarted.
+
+## Phase 1C.3 stop point - 2026-12-06
+
+Review the interactive development-only classroom simulation at /preview/teacher/attendance and /preview/student/scan, plus updated role dashboards and reports. Stop here. Phase 1D, real authentication, Supabase, migrations, camera access and secure QR processing require a separate milestone. Earlier stop points are historical.
