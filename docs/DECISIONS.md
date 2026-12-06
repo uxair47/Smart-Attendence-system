@@ -38,3 +38,6 @@ Status meanings: CONFIRMED = owner explicitly set; WORKING = implementation defa
 | D31 | CONFIRMED | 2026-12-06: Owner authorized local Git initialization on main, ignore/secret/license review and first commit named "Complete Phase 1A and 1B - Approved Coordinator dashboard". Ask for missing author identity. Do not create a GitHub repository, push or start Phase 1C. |
 
 Do not extend scope or silently change a confirmed rule. Update this table with date and rationale for decisions made during development.
+
+| D32 | CONFIRMED | 2026-12-06: Owner approved Phase 1C.1 Teacher and Student dashboards only after Phase 1A/B approval and GitHub upload. Preserve Coordinator; no commit/push, authentication, Supabase, login, report or QR simulation work. |
+| D33 | WORKING | 2026-12-06: Fixed synthetic Teacher 01 and Student 1-03 are preview identities. Student period links use the shared finalized-session calculation. Start attendance and Scan QR remain disabled and labelled for later checkpoints. |

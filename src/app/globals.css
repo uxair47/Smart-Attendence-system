@@ -273,3 +273,66 @@ h2 { font-size: 15px; font-weight: 600; letter-spacing: -.2px; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 @media (pointer: fine) { html { overscroll-behavior: none; } }
+
+/* Phase 1C.1 role previews share the approved tokens but have their own hierarchy. */
+.role-shell { min-height: 100vh; }
+.role-sidebar { position: fixed; inset: 0 auto 0 0; width: 196px; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 21px 12px 0; }
+.role-workspace { margin-left: 196px; min-width: 0; }
+.role-main { max-width: 1480px; margin: auto; padding: 30px 28px 50px; }
+.role-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.role-heading p, .role-heading > span { color: var(--muted); font-size: 13px; margin-top: 5px; }
+.teacher-lead, .student-lead { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 24px; }
+.teacher-lead { border-left: 4px solid var(--primary); }
+.student-lead { background: #eeecfc; border-color: #dcd8f6; }
+.role-kicker { color: var(--muted); font-size: 12px; margin-bottom: 5px; }
+.teacher-lead h2, .student-lead h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.5px; }
+.teacher-lead p:last-child, .student-lead p:last-child { color: var(--muted); margin-top: 6px; }
+.role-action { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.role-action button { min-height: 44px; }
+.role-action small { color: var(--muted); text-align: right; }
+.role-columns { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr); gap: 20px; }
+.role-stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.role-section { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; min-width: 0; }
+.role-section-title { padding: 17px 20px 13px; display: flex; align-items: start; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); }
+.role-section-title > span, .role-section-title p { color: var(--muted); font-size: 12px; }
+.role-list, .subject-rows, .student-subject-list { list-style: none; padding: 0; margin: 0; }
+.role-list li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+.role-list li:last-child, .subject-rows li:last-child, .student-subject-list li:last-child { border-bottom: 0; }
+.role-list time { color: var(--primary); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.role-list strong, .subject-rows strong { display: block; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.role-list span, .subject-rows span { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.subject-rows li { display: flex; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+.subject-rows .numeric { flex-shrink: 0; }
+.role-footnote, .role-empty { color: var(--muted); font-size: 12px; padding: 13px 20px; }
+.student-subjects { margin-top: 0; }
+.period-links { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.period-links a { min-height: 36px; display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 6px; color: var(--muted); font-size: 12px; }
+.period-links a[aria-current="page"] { background: #eeecfc; color: var(--primary); font-weight: 600; }
+.period-caption { padding: 12px 20px 0; color: var(--muted); font-size: 12px; }
+.student-subject-list li { display: grid; grid-template-columns: minmax(0, 1fr) 140px 140px; align-items: center; gap: 12px; padding: 19px 20px; border-bottom: 1px solid var(--border); }
+.student-subject-list strong, .student-subject-list span { display: block; }
+.student-subject-list strong { font-size: 15px; font-weight: 600; }
+.student-subject-list span { color: var(--muted); font-size: 12px; margin-top: 3px; }
+.subject-count, .subject-result { text-align: right; font-variant-numeric: tabular-nums; }
+.subject-result strong { font-size: 22px; letter-spacing: -.5px; }
+.status-meets strong, .status-meets span { color: #166534; }
+.status-below strong, .status-below span { color: #b91c1c; }
+.student-bottom-nav { display: none; }
+@media (max-width: 1099px) { .role-sidebar { display: none; } .role-workspace { margin-left: 0; } }
+@media (max-width: 700px) {
+  .role-main { padding: 22px 16px 100px; }
+  .role-heading { align-items: start; flex-direction: column; gap: 4px; }
+  .teacher-lead, .student-lead { padding: 20px; flex-direction: column; align-items: stretch; gap: 16px; }
+  .role-action { align-items: stretch; } .role-action small { text-align: left; }
+  .role-columns { grid-template-columns: minmax(0, 1fr); }
+  .role-section-title { flex-direction: column; }
+  .period-links { justify-content: flex-start; }
+  .student-subject-list li { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+  .subject-name { grid-column: 1 / -1; }
+  .subject-count { text-align: left; }
+  .subject-result { text-align: right; }
+  .student-bottom-nav { position: fixed; bottom: 0; inset-inline: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border-top: 1px solid var(--border); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 20; }
+  .student-bottom-nav > * { display: grid; place-items: center; min-height: 44px; font-size: 12px; color: var(--muted); text-align: center; }
+  .student-bottom-nav [aria-current="page"] { color: var(--primary); font-weight: 700; }
+}
+@media (max-width: 359px) { .role-main { padding-inline: 12px; } .student-subject-list li { padding-inline: 14px; } }

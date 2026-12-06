@@ -1,6 +1,6 @@
 # Current status
 
-**Current checkpoint - 2026-12-06:** Phase 1A and the refined Phase 1B Coordinator dashboard are officially owner-approved, including visual design. Local Git initialization and the first approved commit are authorized. No Phase 1C or GitHub creation/push is authorized.
+**Current checkpoint - 2026-12-06:** Phase 1A and Phase 1B are approved. Phase 1C.1 Teacher and Student fixture dashboards are implemented and verified; see the latest entry below. The owner reports that GitHub upload is complete. No commit or push was made in this checkpoint.
 
 This remains a local fictional, development-only preview. No Teacher or Student dashboard, authentication, Supabase integration or Phase 2 work was started. The local repository is initialized on main for the authorized first commit. No GitHub repository, remote push or deployment was created.
 
@@ -147,3 +147,17 @@ Compatibility sources checked: https://registry.npmjs.org/next/latest, https://r
 - Screenshots / manual verification:
 - Remaining defects:
 - Next task:
+
+## 2026-12-06 — Phase 1C.1 role dashboards
+
+Development-only Teacher and Student previews are available at `/preview/teacher` and `/preview/student`. They use fixed fictional identities, approved visual tokens, the existing fixture adapter and finalized-session attendance calculation. Teacher shows profile, assigned subjects, today's and upcoming classes, recent finalized sessions and subject count summaries. Student shows profile, semester, subject counts/status and month/semester views. Session start and QR scan are disabled and labelled for later checkpoints. Neither view is authenticated. Coordinator and attendance rules are unchanged.
+
+Changed files: `src/lib/demo/role-preview.ts`, `src/components/roles/preview.tsx`, both role preview pages, `src/app/globals.css`, `tests/browser/roles.spec.ts`, and checkpoint documents. Screenshots: `artifacts/phase-1/{teacher,student}-{1440,390}-phase-1c1.png`.
+
+Manual review: run `npm.cmd run dev`, open both role preview URLs, inspect desktop and mobile, and select November 2026 on Student to confirm neutral No classes rows. Verify the disabled actions and production 404 gate.
+
+### Phase 1C.1 verification and visual review
+
+Commands passed: `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd test` (6), `npm.cmd run test:browser` (13, including role screenshots and axe WCAG A/AA checks), `npm.cmd run build`, `npm.cmd run test:production` (7 preview URLs return 404 without fixture payload). The Coordinator screenshot touched by its existing browser test was restored from HEAD; approved design remains unchanged.
+
+Screenshot critique at 1440px and 390px: inspected the two built screens. Generic candidates reviewed were card repetition, large empty margins, muted disabled controls, small secondary text and repeated preview copy. Kept the restrained panels because each groups a distinct task; the teacher action and student scan area remain the single visual lead. Checked clipping, horizontal overflow and alignment; no clipping or page overflow was found by inspection or browser tests. The mobile fixed nav appears partway through Playwright's full-page capture because it is viewport-fixed, but stays at the viewport bottom during use. Web Interface Guidelines audit covered semantic navigation, skip links, focus visibility, disabled controls, responsive layout and accessible status text; automated axe found zero violations. Remaining limitation: manual screen-reader and physical-device review was not run.

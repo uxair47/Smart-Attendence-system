@@ -1,6 +1,6 @@
 # Development sequence — small departmental demo
 
-No calendar commitment. Advance by acceptance gate rather than arbitrary deadline. Do not start all phases simultaneously.
+No calendar commitment. Advance by acceptance gate rather than arbitrary deadline. Do not start all phases simultaneously. The Phase 1C.1 stop point is recorded at the end of this file; older checkpoint instructions below are historical.
 
 | Phase | Deliverable | Exit gate |
 |---|---|---|
@@ -22,3 +22,7 @@ Start with `prompts/01_INSPECT_AND_PLAN.md`. After review, use `02_BUILD_UI_FOUN
 2. Complete the authorized initial local Git commit on main; see GIT_PREPARATION.md for exclusions, secret/license inspection and the exact commit message. Use only the author identity supplied by the owner if none is configured.
 3. Stop after the local commit. Do not create a GitHub repository, add a remote or push without separate approval.
 4. Phase 1C and all remaining dashboards, authentication/Supabase integration and Phase 2 remain unstarted and require explicit approval.
+
+## Phase 1C.1 stop point — 2026-12-06
+
+Teacher and Student fixture dashboards are the only work authorized in this checkpoint. Review the captured desktop/mobile screens. Login, detailed reports, QR simulation and backend integration remain later checkpoints.
