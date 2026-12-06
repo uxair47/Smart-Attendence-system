@@ -21,6 +21,7 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
     <a href="/preview/coordinator" aria-current="page" className="nav-active" onClick={onNavigate}><LayoutDashboard aria-hidden="true" />Overview</a>
     <p className="nav-note">Not in this preview</p>
     {navigation.map(({ label, icon: Icon }) => label === "Reports" ? <Link key={label} href="/preview/reports/coordinator" onClick={onNavigate}><Icon aria-hidden="true" />Reports</Link> : <span key={label} aria-disabled="true" className="nav-unavailable"><Icon aria-hidden="true" />{label}</span>)}
+    <Link href="/preview/login" onClick={onNavigate}>Switch workspace</Link>
   </nav>;
 }
 
@@ -54,7 +55,7 @@ export function DashboardShell({ children, referenceDate, loading = false }: { c
           </Sheet></div>
           <span>Workspace</span><span aria-hidden="true" className="breadcrumb-slash">/</span><strong>Overview</strong>
         </div>
-        <div className="topbar-meta"><Badge variant="secondary">Demo preview</Badge><span>Fictional data{referenceDate ? ` · ${formatDate(referenceDate)}` : ""}</span></div>
+        <div className="topbar-meta"><Badge variant="secondary">Demo preview</Badge><Link href="/preview/login">Switch workspace</Link><span>Fictional data{referenceDate ? ` · ${formatDate(referenceDate)}` : ""}</span></div>
       </header>
       <main id="main" tabIndex={-1} aria-busy={loading || undefined} className="main-content">{children}</main>
       <footer className="workspace-footer"><span>Design Your Degree · University of Kashmir</span><span>{referenceDate ? `Preview date: ${formatDate(referenceDate)} · Asia/Kolkata` : "Fictional preview"}</span></footer>

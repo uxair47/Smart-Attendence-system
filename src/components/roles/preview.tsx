@@ -19,10 +19,10 @@ function Frame({ role, name, children }: { role: "Teacher" | "Student"; name: st
     <aside className="role-sidebar" aria-label={`${role} navigation`}>
       <div className="brand"><div className="brand-line"><div className="brand-mark" aria-hidden="true">dyd<span>.</span></div><strong>Attendance</strong></div><p>University of Kashmir</p></div>
       <p className="workspace-label">{role} workspace</p>
-      <nav className="navigation" aria-label={`${role} pages`}><Link className="nav-active" aria-current="page" href={path}>Overview</Link><Link href={`/preview/reports/${role.toLowerCase()}`}>Reports</Link><Link href={role === "Teacher" ? "/preview/teacher/attendance" : "/preview/student/scan"}>{role === "Teacher" ? "Class attendance" : "Scan QR"}</Link></nav>
+      <nav className="navigation" aria-label={`${role} pages`}><Link className="nav-active" aria-current="page" href={path}>Overview</Link><Link href={`/preview/reports/${role.toLowerCase()}`}>Reports</Link><Link href={role === "Teacher" ? "/preview/teacher/attendance" : "/preview/student/scan"}>{role === "Teacher" ? "Class attendance" : "Scan QR"}</Link><Link href="/preview/login">Switch workspace</Link></nav>
       <div className="sidebar-bottom"><div className="identity"><div className="identity-initials" aria-hidden="true">{name.split(" ").map((part) => part[0]).slice(-2).join("")}</div><div><strong>{name}</strong><p>Preview · no sign-in</p></div></div></div>
     </aside>
-    <div className="role-workspace"><header className="topbar"><div className="breadcrumb"><strong>DYD Attendance</strong><span aria-hidden="true" className="breadcrumb-slash">/</span><span>{role}</span></div><Badge variant="secondary">Demo preview</Badge></header>
+    <div className="role-workspace"><header className="topbar"><div className="breadcrumb"><strong>DYD Attendance</strong><span aria-hidden="true" className="breadcrumb-slash">/</span><span>{role}</span></div><div className="preview-top-actions"><Link href="/preview/login">Switch workspace</Link><Badge variant="secondary">Demo preview</Badge></div></header>
       <main id="main" className="role-main" tabIndex={-1}>{children}</main>
       <footer className="workspace-footer">Fictional data · Preview date 10 Nov 2026 · Asia/Kolkata</footer>
     </div>

@@ -342,7 +342,7 @@ h2 { font-size: 15px; font-weight: 600; letter-spacing: -.2px; }
 .login-aside { display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; padding: 36px clamp(28px, 5vw, 84px); background: #eeecfc; border-right: 1px solid #dcd8f6; }
 .login-aside > div:nth-child(2) { max-width: 520px; }
 .login-aside > div:nth-child(2) > p:first-child { color: var(--primary); font-size: 13px; font-weight: 600; margin-bottom: 14px; }
-.login-aside h2 { font-size: clamp(38px, 4vw, 62px); line-height: 1.08; letter-spacing: -2.5px; }
+.login-aside-title { font-size: clamp(38px, 4vw, 62px); line-height: 1.08; letter-spacing: -2.5px; font-weight: 700; text-wrap: balance; }
 .login-aside-copy { max-width: 44ch; color: var(--muted); font-size: 16px; line-height: 1.6; margin-top: 20px; }
 .login-aside small { color: var(--muted); }
 .login-main { display: grid; place-items: center; padding: 36px 24px; }
@@ -357,11 +357,18 @@ h2 { font-size: 15px; font-weight: 600; letter-spacing: -.2px; }
 .login-submit { width: 100%; min-height: 44px; margin-top: 24px; }
 .login-message { min-height: 24px; color: var(--muted); font-size: 13px; margin-top: 10px; }
 .login-demo { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 20px; }
-.login-demo h3 { font-size: 15px; }
 .login-demo p { color: var(--muted); font-size: 12px; margin: 5px 0 13px; }
 .login-demo nav { display: flex; flex-wrap: wrap; gap: 8px; }
 .login-demo a { display: inline-flex; min-height: 40px; align-items: center; border: 1px solid var(--border); border-radius: 6px; padding: 0 12px; color: var(--primary); }
 .login-demo a:hover { background: #eeecfc; }
+.login-demo h2 { font-size: 15px; }
+.login-demo .login-flow { margin-top: 14px; line-height: 1.5; }
+.preview-top-actions { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.preview-top-actions > a { color: var(--primary); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.preview-top-actions > a:hover { text-decoration: underline; }
+.preview-top-actions > a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.topbar-meta > a { color: var(--primary); font-weight: 600; white-space: nowrap; }
+.topbar-meta > a:hover { text-decoration: underline; }
 .report-page { min-height: 100vh; }
 .report-top { height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 28px; background: var(--surface); border-bottom: 1px solid var(--border); font-size: 12px; }
 .report-top a { font-weight: 700; color: var(--primary); font-size: 14px; }
@@ -455,3 +462,5 @@ h2 { font-size: 15px; font-weight: 600; letter-spacing: -.2px; }
 .scan-help { margin-top: 20px; color: var(--muted); }
 @media (max-width: 850px) { .session-layout { grid-template-columns: minmax(0, 1fr); } .qr-panel { min-height: 260px; } }
 @media (max-width: 600px) { .session-main { padding: 22px 16px 80px; } .session-context { flex-direction: column; gap: 3px; } .roster-fields { grid-template-columns: minmax(0, 1fr); } .roster-list li { grid-template-columns: minmax(0, 1fr) auto; } .roster-actions { grid-column: 1 / -1; } .roster-actions button { flex: 1; min-height: 44px; } .scan-scenarios button { flex: 1 1 42%; } }
+@media (max-width: 600px) { .preview-top-actions { gap: 8px; } .preview-top-actions > span:not([data-slot="badge"]) { display: none; } }
+@media (max-width: 359px) { .preview-top-actions > [data-slot="badge"], .topbar-meta > [data-slot="badge"] { display: none; } }

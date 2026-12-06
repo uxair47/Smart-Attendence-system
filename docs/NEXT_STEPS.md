@@ -1,5 +1,9 @@
 # Development sequence — small departmental demo
 
+## Phase 1D stop point — 2026-12-07
+
+Final frontend integration and prototype readiness are complete for personal review. Start at `http://127.0.0.1:3000/preview/login`; follow [PHASE_1D_REVIEW.md](PHASE_1D_REVIEW.md). Wait for explicit final frontend approval. Do not begin Phase 2, real auth, Supabase, migrations, remote deployment, commit or push under this milestone. Older Phase 1C stop points below are historical.
+
 No calendar commitment. Advance by acceptance gate rather than arbitrary deadline. Do not start all phases simultaneously. The Phase 1C.2 stop point is recorded at the end of this file; older checkpoint instructions below are historical.
 
 | Phase | Deliverable | Exit gate |

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Coordinator overview · DYD Attendance",
+  title: "DYD Attendance · Frontend prototype",
   description: "Fictional development preview for the DYD programme, University of Kashmir.",
   robots: { index: false, follow: false },
 };

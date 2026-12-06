@@ -1,5 +1,17 @@
 # Current status
 
+## 2026-12-07 — Phase 1D frontend integration
+
+The development-only prototype now starts at `/preview/login`, with visible links to Coordinator, Teacher and Student workspaces and a return link from every screen. The entry explains that the sign-in form is only a preview. The existing cross-tab attendance simulation, fixture report calculations and approved dashboard styles are preserved. [PHASE_1D_REVIEW.md](PHASE_1D_REVIEW.md) has the full route list, exact startup command, walkthrough, responsive preview instructions and deferred backend features. Phase 2 is not started; final frontend owner approval is pending.
+
+Changed application files: `src/app/{page,layout,globals.css}`, `src/components/coordinator/shell.tsx`, and `src/components/roles/{login,preview,reports,attendance-prototype}.tsx`. Verification added: `tests/browser/phase-1d.spec.ts`; screenshots: `artifacts/phase-1/phase-1d-*-{1440,390}-final.png`. This status, `NEXT_STEPS.md`, `DECISIONS.md` and the review guide were updated. Previously approved screenshot files were restored after the browser suite regenerated them.
+
+Checks: `npm.cmd run lint` passed; `npm.cmd run typecheck` passed; `npm.cmd test` passed (8); `npm.cmd run build` passed; `npm.cmd run test:production` passed (13 guarded routes). The first `npm.cmd run test:browser` had 27 passes and 3 failures caused by the new mobile return-link/badge CSS. After fixing them, `npm.cmd run test:browser -- tests/browser/phase-1d.spec.ts tests/browser/roles.spec.ts` passed (8/8), and the final `npm.cmd run test:browser` passed all 30 tests, including the cross-role attendance lifecycle and route sweep.
+
+---
+
+Entries below describe earlier checkpoints and are retained for provenance; their stop points are superseded by Phase 1D above.
+
 ## 2026-12-06 — Phase 1C.3 interactive attendance prototype
 
 The development-only Teacher 01 and Student 1-03 previews now share one simulated scheduled Data and Excel class. Teacher can start it, see an illustrative 30-second rotating QR pattern and eligible roster, search, mark Present/Absent with a required reason and visible local change history, close scans, review Pending students, and explicitly finalize. Student can simulate a successful scan or view labelled duplicate, expired, closed, ineligible, camera-denied and network-failure outcomes. The preview never opens a camera or validates a real QR. Finalized simulated counts appear in the Teacher, Student and Coordinator dashboards and role reports; historical fixture rows and attendance calculation rules remain unchanged. A labelled Reset simulation clears local state after confirmation.
