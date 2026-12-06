@@ -15,14 +15,14 @@ function Frame({ role, name, children }: { role: "Teacher" | "Student"; name: st
     <aside className="role-sidebar" aria-label={`${role} navigation`}>
       <div className="brand"><div className="brand-line"><div className="brand-mark" aria-hidden="true">dyd<span>.</span></div><strong>Attendance</strong></div><p>University of Kashmir</p></div>
       <p className="workspace-label">{role} workspace</p>
-      <nav className="navigation" aria-label={`${role} pages`}><Link className="nav-active" aria-current="page" href={path}>Overview</Link><span className="nav-unavailable">{role === "Teacher" ? "Sessions and reports" : "Scan and history"} · Later checkpoint</span></nav>
+      <nav className="navigation" aria-label={`${role} pages`}><Link className="nav-active" aria-current="page" href={path}>Overview</Link><Link href={`/preview/reports/${role.toLowerCase()}`}>Reports</Link><span className="nav-unavailable">{role === "Teacher" ? "Sessions" : "Scan and history"} · Later checkpoint</span></nav>
       <div className="sidebar-bottom"><div className="identity"><div className="identity-initials" aria-hidden="true">{name.split(" ").map((part) => part[0]).slice(-2).join("")}</div><div><strong>{name}</strong><p>Preview · no sign-in</p></div></div></div>
     </aside>
     <div className="role-workspace"><header className="topbar"><div className="breadcrumb"><strong>DYD Attendance</strong><span aria-hidden="true" className="breadcrumb-slash">/</span><span>{role}</span></div><Badge variant="secondary">Demo preview</Badge></header>
       <main id="main" className="role-main" tabIndex={-1}>{children}</main>
       <footer className="workspace-footer">Fictional data · Preview date 10 Nov 2026 · Asia/Kolkata</footer>
     </div>
-    {role === "Student" ? <nav className="student-bottom-nav" aria-label="Student mobile navigation"><Link href={path} aria-current="page">Home</Link><span aria-disabled="true">Scan · Soon</span><span aria-disabled="true">History · Soon</span><span aria-disabled="true">Profile · Soon</span></nav> : null}
+    {role === "Student" ? <nav className="student-bottom-nav" aria-label="Student mobile navigation"><Link href={path} aria-current="page">Home</Link><span aria-disabled="true">Scan · Soon</span><Link href="/preview/reports/student">Reports</Link><span aria-disabled="true">Profile · Soon</span></nav> : null}
   </div>;
 }
 

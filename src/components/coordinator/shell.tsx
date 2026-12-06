@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { LayoutDashboard, Users, GraduationCap, BookOpen, CalendarDays, ChartNoAxesCombined, ClipboardCheck, ScrollText, Menu } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,7 +20,7 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
   return <nav aria-label="Coordinator navigation" className="navigation">
     <a href="/preview/coordinator" aria-current="page" className="nav-active" onClick={onNavigate}><LayoutDashboard aria-hidden="true" />Overview</a>
     <p className="nav-note">Not in this preview</p>
-    {navigation.map(({ label, icon: Icon }) => <span key={label} aria-disabled="true" className="nav-unavailable"><Icon aria-hidden="true" />{label}</span>)}
+    {navigation.map(({ label, icon: Icon }) => label === "Reports" ? <Link key={label} href="/preview/reports/coordinator" onClick={onNavigate}><Icon aria-hidden="true" />Reports</Link> : <span key={label} aria-disabled="true" className="nav-unavailable"><Icon aria-hidden="true" />{label}</span>)}
   </nav>;
 }
 

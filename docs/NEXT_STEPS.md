@@ -1,6 +1,6 @@
 # Development sequence — small departmental demo
 
-No calendar commitment. Advance by acceptance gate rather than arbitrary deadline. Do not start all phases simultaneously. The Phase 1C.1 stop point is recorded at the end of this file; older checkpoint instructions below are historical.
+No calendar commitment. Advance by acceptance gate rather than arbitrary deadline. Do not start all phases simultaneously. The Phase 1C.2 stop point is recorded at the end of this file; older checkpoint instructions below are historical.
 
 | Phase | Deliverable | Exit gate |
 |---|---|---|
@@ -26,3 +26,7 @@ Start with `prompts/01_INSPECT_AND_PLAN.md`. After review, use `02_BUILD_UI_FOUN
 ## Phase 1C.1 stop point — 2026-12-06
 
 Teacher and Student fixture dashboards are the only work authorized in this checkpoint. Review the captured desktop/mobile screens. Login, detailed reports, QR simulation and backend integration remain later checkpoints.
+
+## Phase 1C.2 stop point — 2026-12-06
+
+Login interface and role-scoped fixture reports are the complete current checkpoint. Review screenshots and behavior. Real authentication, Supabase, database migrations, QR simulation and live attendance remain unstarted.

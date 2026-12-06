@@ -41,3 +41,6 @@ Do not extend scope or silently change a confirmed rule. Update this table with 
 
 | D32 | CONFIRMED | 2026-12-06: Owner approved Phase 1C.1 Teacher and Student dashboards only after Phase 1A/B approval and GitHub upload. Preserve Coordinator; no commit/push, authentication, Supabase, login, report or QR simulation work. |
 | D33 | WORKING | 2026-12-06: Fixed synthetic Teacher 01 and Student 1-03 are preview identities. Student period links use the shared finalized-session calculation. Start attendance and Scan QR remain disabled and labelled for later checkpoints. |
+
+| D34 | CONFIRMED | 2026-12-06: Owner approved Phase 1C.2 login interface and role-scoped reports only. Preserve existing dashboards and fixtures; no real authentication, Supabase, migrations, QR simulation, commit or push. |
+| D35 | WORKING | 2026-12-06: Login preview validates local input but cannot create a session; explicit demo links open role previews. Reports use fixed synthetic identities and URL filters, with the existing finalized-session calculation and neutral no-class status. |
