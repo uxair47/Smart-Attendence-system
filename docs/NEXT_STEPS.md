@@ -1,5 +1,9 @@
 # Development sequence — small departmental demo
 
+## Frontend redesign review — 2026-12-07
+
+Review the new entry and all nine working demo screens using the walkthrough in CURRENT_STATUS.md and the before/after captures in artifacts/redesign. The next gate is owner visual approval. Backend integration requires a separate milestone.
+
 ## Phase 1D stop point — 2026-12-07
 
 Final frontend integration and prototype readiness are complete for personal review. Start at `http://127.0.0.1:3000/preview/login`; follow [PHASE_1D_REVIEW.md](PHASE_1D_REVIEW.md). Wait for explicit final frontend approval. Do not begin Phase 2, real auth, Supabase, migrations, remote deployment, commit or push under this milestone. Older Phase 1C stop points below are historical.

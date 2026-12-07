@@ -6,7 +6,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   if (role !== "coordinator" && role !== "teacher" && role !== "student") notFound();
   if (filters.preview_state === "loading") {
     const { default: Loading } = await import("@/components/roles/report-loading");
-    return <Loading />;
+    return <Loading role={role} />;
   }
   const { getCoordinatorPreview } = await import("@/lib/demo/fixture");
   const data = getCoordinatorPreview();

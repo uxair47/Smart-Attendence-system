@@ -106,16 +106,17 @@ export function CoordinatorDashboard({ data }: { data: CoordinatorPreview }) {
       {visibleRows.length ? <AttendanceRecords rows={visibleRows} offerings={offerings} period={periodLabel} page={page} pages={pages} /> : <Empty><EmptyHeader><EmptyMedia variant="icon">{query ? <SearchX aria-hidden="true" /> : <CalendarDays aria-hidden="true" />}</EmptyMedia><EmptyTitle>{query ? "No matching records" : hasClasses ? "No students below minimum" : "No attendance to review"}</EmptyTitle><EmptyDescription>{query ? "Try a different name, enrollment number or subject." : hasClasses ? "All students with finalized eligible classes meet the 75% minimum for this selection." : "Choose the full term or a month with finalized classes."}</EmptyDescription></EmptyHeader>{query ? <EmptyContent><Button variant="outline" onClick={() => update({ q: "", page: "1" })}>Clear search</Button></EmptyContent> : null}</Empty>}
       <div className="table-footer"><span>{matchingRows.length ? `${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, matchingRows.length)} of ${matchingRows.length} records` : "0 records"}</span><div><Button variant="outline" size="icon" aria-label="Previous page" disabled={page <= 1} onClick={() => update({ page: String(page - 1) }, true)}><ChevronLeft aria-hidden="true" /></Button><span>Page {page} of {pages}</span><Button variant="outline" size="icon" aria-label="Next page" disabled={page >= pages} onClick={() => update({ page: String(page + 1) }, true)}><ChevronRight aria-hidden="true" /></Button></div></div>
     </section>
-        <section className="correction-summary" aria-labelledby="correction-title"><div className="correction-icon"><Check aria-hidden="true" /></div><div><h2 id="correction-title">{data.pendingCorrections} pending corrections</h2><p>The fixture correction queue is empty.</p></div></section>
-    <p className="report-note">This read-only preview uses fictional records. Reports reflect finalized eligible classes; monthly percentages are never averaged.</p>
+        <section className="correction-summary" aria-labelledby="correction-title"><div className="correction-icon"><Check aria-hidden="true" /></div><div><h2 id="correction-title">{data.pendingCorrections} pending corrections</h2></div></section>
+    <details className="report-note"><summary>How reports are calculated</summary><p>Reports count finalized eligible classes. Each subject rate uses the total present and eligible records for the selected period.</p></details>
       </div>
 <aside className="insights-column" aria-label="Subject insights and class agenda">
       <section className="panel attendance-panel" aria-labelledby="attendance-title"><div className="panel-heading"><div><h2 id="attendance-title">Attendance by subject</h2><p>Present / eligible student attendances</p></div><Badge variant="outline">{periodLabel}</Badge></div>
         {hasClasses ? <SubjectChart offerings={offerings} rows={rows} /> : <Empty><EmptyHeader><EmptyMedia variant="icon"><CalendarDays aria-hidden="true" /></EmptyMedia><EmptyTitle>No classes this month</EmptyTitle><EmptyDescription>There are no finalized eligible classes in this period. Scheduled classes do not count yet.</EmptyDescription></EmptyHeader><EmptyContent><Button variant="outline" onClick={() => update({ period: "term", page: "1" }, true)}>View full term</Button></EmptyContent></Empty>}
         <div className="chart-footnote"><span className="legend-mark" aria-hidden="true" />75% reference<span>Finalized classes only. Student status is calculated per subject.</span></div>
       </section>
+    </aside>
       <div className="schedule-column">
-        <section className="panel schedule-panel" aria-labelledby="schedule-title"><div className="panel-heading"><div><h2 id="schedule-title">Upcoming classes</h2><p>From {formatDate(data.referenceDate, { day: "numeric", month: "short" })} · fixture date</p></div><Badge variant="secondary">{scheduled.length}</Badge></div>
+        <section className="panel schedule-panel" aria-labelledby="schedule-title"><div className="panel-heading"><div><h2 id="schedule-title">Upcoming classes</h2><p>From {formatDate(data.referenceDate, { day: "numeric", month: "short" })}</p></div><Badge variant="secondary">{scheduled.length}</Badge></div>
           <ol className="schedule-list">{scheduled.slice(0, 4).map((meeting) => {
             const offering = offerings.find((item) => item.id === meeting.offeringId)!;
             return <li key={meeting.id}><div className="class-time"><strong>{formatTime(meeting.time)}</strong><span>{formatDate(meeting.date, { day: "numeric", month: "short" })}</span></div><div className="class-detail"><h3>{offering.title}</h3><p>Sem {offering.semester} · {meeting.room}</p><span>{meeting.teacher}</span></div></li>;
@@ -125,7 +126,6 @@ export function CoordinatorDashboard({ data }: { data: CoordinatorPreview }) {
         </section>
 
       </div>
-    </aside>
     </div>
   </DashboardShell>;
 }

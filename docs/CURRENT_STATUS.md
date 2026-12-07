@@ -1,5 +1,38 @@
 # Current status
 
+## 2026-12-07 — Frontend redesign ready for visual review
+
+Start at `/preview/login`. The entry, three dashboards, three reports, classroom and scanner share a compact indigo workspace. Desktop navigation groups available pages first. Mobile provides a focus-managed drawer, with Student shortcuts in document flow. The form checks fictional details and the scanner simulates attendance in this browser. The term, local storage contract, fixture and calculation code are unchanged.
+
+**Route and visual review**
+
+| Screen | Review focus and outcome |
+| --- | --- |
+| Entry | Put the three working role links before the form. Checked the wordmark, role descriptions, password control, focus after invalid submission and stacking on phones. |
+| Student | Kept the scan action beside its context. Brought counts, percentage, status and a marked attendance bar into the same subject row. Replaced clipped mobile period tabs with a native select and moved calculation details into a disclosure. |
+| Teacher | Featured the next class once with its actual session state. Future meetings and finalized records use date blocks. Moved email into the account area and retained subject totals. |
+| Coordinator | Reviewed the first viewport and lower content. Extended the comparison bars across each subject row, gave the records table the wider column, and placed the upcoming agenda across the available width. Checked distinct students, subject records, search and pagination. |
+| Three role reports | Shared the shell and kept scoped records and URL filters. Checked numeric alignment, mobile student identifiers, class counts, status words and the loading preview. |
+| Class attendance and scan | Checked roster controls, reasons, history, scan feedback, review and finalization. Narrowed the desktop scanner and tested the mobile controls in both idle and active states. |
+
+The desktop sidebar and mobile drawer mark Students, Teachers, Academics, Timetable, Corrections and Audit unavailable for Coordinator. Profile is unavailable for Student. The correction count is read-only. The demo reference date remains 10 November 2026 in Asia/Kolkata. A fresh browser shows 24 students, 4 assigned teachers, 4 of 8 active semesters and 8 distinct students below minimum across 16 records. Student 1-03 initially has 2/4 (50%) in both subjects.
+
+**Verification**
+
+- Passed `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd test` (8), `npm.cmd run build` and `npm.cmd run test:production` (13 guarded requests).
+- The initial `npm.cmd run test:browser` passed 28/30. Editing a select icon during the run triggered a hot-reload hydration warning, and the 36-navigation viewport sweep exceeded the default 30-second timeout. The full `npm.cmd run test:browser -- --timeout=120000` rerun passed 30/30, including axe, form validation, URL filters, focus trapping, cross-tab marking, review, finalization and reset.
+- Checked 320, 390, 700, 701, 768, 1024, 1099, 1100, 1366, 1440 and 1920 CSS pixels across the suite and additional dashboard checks. The 320px enlarged-text check used a 200% root font size in Chrome, long names injected into the test DOM and reduced-motion emulation. It exposed the mobile period selector, long form buttons, roster heading and hidden search label. After refinement all nine routes fit. Escape restored focus after closing the drawer.
+- Web Interface Guidelines review covered keyboard access, input labels, focus, disclosure semantics, accessible status, touch targets and responsive layout. Measured ink on canvas at 15.20:1, secondary text on white at 6.31:1, below-minimum text at 6.47:1, session label on indigo at 10.23:1, chart fill against track at 4.63:1 and input border against white at 3.42:1. Manual screen-reader, physical-device and non-Chromium browser checks remain open.
+- Changed `src/app/globals.css`, `src/app/preview/reports/[role]/page.tsx`, `src/components/coordinator/{shell,dashboard}.tsx`, `src/components/roles/{login,preview,reports,report-loading,attendance-prototype}.tsx`, `src/components/ui/native-select.tsx` and the milestone documents. Baseline screenshots, first-pass captures and reviewed screens are in `artifacts/redesign/{before,pass1,after}/`. Previous milestone evidence was restored after running its capture tests.
+
+**Manual review**
+
+1. Run `npm.cmd run dev` and open `/preview/login`. Try an empty submission, then use each role link and Switch workspace.
+2. Open Student on a phone-sized viewport, select November 2026 and check the no-classes state in a fresh browser. Return to Semester for the original counts.
+3. In Teacher start the demo class. In Student simulate a scan. Return to Teacher, give a reason for a manual mark, close and review the roster, then finalize. Check the November reports.
+4. In Coordinator filter to a semester and subject, search by enrollment, reset, and inspect the lower subject comparison and schedule.
+
+
 ## 2026-12-07 — Phase 1D frontend integration
 
 The development-only prototype now starts at `/preview/login`, with visible links to Coordinator, Teacher and Student workspaces and a return link from every screen. The entry explains that the sign-in form is only a preview. The existing cross-tab attendance simulation, fixture report calculations and approved dashboard styles are preserved. [PHASE_1D_REVIEW.md](PHASE_1D_REVIEW.md) has the full route list, exact startup command, walkthrough, responsive preview instructions and deferred backend features. Phase 2 is not started; final frontend owner approval is pending.
