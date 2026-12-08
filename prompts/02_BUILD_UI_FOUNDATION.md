@@ -1,7 +1,0 @@
-# Second Codex prompt — premium UI first
-
-Implement only Phase 1 from docs/NEXT_STEPS.md, using the approved repository inspection. Read AGENTS.md, UI_SPECIFICATION.md, REQUIREMENTS.md, DECISIONS.md and data/demo/fixture.json. Build a coherent premium SaaS-style responsive interface for the login and coordinator, teacher and student dashboards. Include representative teacher live-attendance, student scan and report views with typed synthetic fixture data and meaningful states. Clearly label any fixture-only preview and keep it isolated from secure routes. Do not claim authentication or real QR recording works yet. Do not build multi-tenancy, native apps, deployment or other out-of-scope features.
-
-Reuse existing components and stack where sensible. Prefer a polished visual hierarchy, excellent typography, real fixture counts, consistent table/filter components and practical mobile scanning layout. Avoid generic AI dashboard clutter. Run available lint/typecheck/build, inspect browser screenshots if tooling permits at desktop 1440px and mobile 390px, fix clipping/overflow, report remaining limitations. Update CURRENT_STATUS.md and NEXT_STEPS.md. Stop after the UI milestone for my visual review before database/auth work.
-
-Also read docs/DESIGN_QUALITY.md and docs/SKILLS.md. Use the frontend-design, shadcn and vercel-react-best-practices skills from .agents/skills while building. Finish with the required self-critique loop and a web-design-guidelines audit before stopping.
